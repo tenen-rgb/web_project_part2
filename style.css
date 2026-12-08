@@ -1,0 +1,928 @@
+/*
+  style.css – עיצוב אתר TRIM Barbershop (גישת Mobile First).
+  השפה העיצובית לפי חלק א':
+    רקע שמנת בהיר, טקסט פחם כהה, ירוק זית עמוק כצבע משני, זהב מעושן להדגשה.
+  פונט: Heebo (Google Fonts).
+  מבנה הקובץ: 1) משתנים  2) בסיס  3) כותרת וניווט  4) רכיבים  5) טפסים
+              6) עמודים  7) מסכים רחבים (media queries)
+*/
+
+/* ================= 1. משתנים ================= */
+:root {
+  --bg: #F5F3EE;
+  --text: #242424;
+  --primary: #35483F;
+  --primary-dark: #263830;
+  --accent: #B59A68;
+  --card: #FFFFFF;
+  --border: #E0DACB;
+  --muted: #5F5F5F;
+  --error: #B3261E;
+  --error-bg: #FBEAE8;
+  --success: #2C6B47;
+  --success-bg: #E6F2EB;
+  --radius: 14px;
+  --spacing: 16px;
+}
+
+/* ================= 2. בסיס ================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Heebo", Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 76px;            /* מקום לסרגל הניווט התחתון בנייד */
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+  margin: 0 0 12px;
+}
+
+h1 { font-size: 1.8rem; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.1rem; }
+
+p {
+  margin: 0 0 10px;
+}
+
+a {
+  color: var(--primary);
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px var(--spacing) 8px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ================= 3. כותרת עליונה וניווט ================= */
+.site-header {
+  background-color: var(--primary);
+  color: #fff;
+  padding: 12px var(--spacing);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.logo {
+  text-decoration: none;
+  color: #fff;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.logo strong {
+  display: block;
+  font-size: 1.7rem;
+  letter-spacing: 7px;
+  color: var(--accent);
+}
+
+.logo span {
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+}
+
+/* בנייד: הניווט הוא סרגל קבוע בתחתית המסך (כמו בשרטוטי המסך) */
+.main-nav {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  background-color: #fff;
+  border-top: 1px solid var(--border);
+}
+
+.main-nav a {
+  flex: 1;
+  text-align: center;
+  padding: 12px 4px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-decoration: none;
+  border-top: 3px solid transparent;
+}
+
+.main-nav a.active {
+  color: var(--primary);
+  font-weight: 700;
+  border-top-color: var(--accent);
+}
+
+/* ================= 4. רכיבים ================= */
+.card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+/* כפתורים: גדולים ונוחים ללחיצה באצבע */
+.btn {
+  display: inline-block;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+}
+
+.btn-accent {
+  background-color: var(--accent);
+  color: var(--text);
+}
+
+.btn-accent:hover {
+  background-color: #C4AB7C;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--primary);
+  color: #fff;
+}
+
+.btn-danger {
+  background-color: transparent;
+  color: var(--error);
+  border-color: var(--error);
+}
+
+.btn-danger:hover {
+  background-color: var(--error);
+  color: #fff;
+}
+
+.btn:focus,
+input:focus,
+select:focus,
+textarea:focus,
+.slot:focus,
+.tab:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.actions .btn {
+  flex: 1;
+}
+
+/* הודעות הצלחה / שגיאה */
+.message {
+  display: none;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+
+.message.success {
+  display: block;
+  background-color: var(--success-bg);
+  color: var(--success);
+  border: 1px solid var(--success);
+}
+
+.message.error {
+  display: block;
+  background-color: var(--error-bg);
+  color: var(--error);
+  border: 1px solid var(--error);
+}
+
+.field-error {
+  color: var(--error);
+  font-size: 0.9rem;
+  min-height: 1.4em;
+  margin: 4px 0 0;
+}
+
+/* אווטאר עם האות הראשונה של שם הספר (במקום תמונה) */
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: var(--accent);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.avatar-large {
+  width: 80px;
+  height: 80px;
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+}
+
+/* כרטיס בחירה (ספר / טיפול) עם כפתור radio */
+.choice-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+  background-color: #fff;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.choice-card:hover {
+  border-color: var(--accent);
+}
+
+.choice-card.selected {
+  border-color: var(--primary);
+  background-color: #EEF2EF;
+}
+
+.choice-card input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--primary);
+}
+
+.choice-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.price {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* לשוניות */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tab {
+  flex: 1;
+  min-height: 48px;
+  padding: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.tab.active {
+  background-color: var(--primary);
+  color: #fff;
+}
+
+/* סטטוס של תור */
+.badge {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.badge-active {
+  background-color: var(--success-bg);
+  color: var(--success);
+}
+
+.badge-done {
+  background-color: #ECECEC;
+  color: var(--muted);
+}
+
+.badge-cancelled {
+  background-color: var(--error-bg);
+  color: var(--error);
+}
+
+/* ================= 5. טפסים ================= */
+.form-field {
+  margin-bottom: 8px;
+}
+
+label.field-label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="date"],
+input[type="search"],
+select,
+textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 1rem;           /* 16px לפחות, כדי שהנייד לא יגדיל את המסך */
+  color: var(--text);
+  background-color: #fff;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* שדות שתוכנם באנגלית/מספרים מיושרים לימין אך נכתבים משמאל לימין */
+input[type="email"],
+input[type="tel"],
+input[type="password"] {
+  direction: ltr;
+  text-align: right;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--error);
+  background-color: var(--error-bg);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.checkbox-row input {
+  width: 22px;
+  height: 22px;
+  margin-top: 3px;
+  accent-color: var(--primary);
+}
+
+.counter {
+  text-align: left;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ================= 6. עמודים ספציפיים ================= */
+
+/* --- מסך הבית --- */
+.hero {
+  background-color: var(--primary);
+  background-image: repeating-linear-gradient(135deg,
+    rgba(255, 255, 255, 0.04) 0, rgba(255, 255, 255, 0.04) 12px,
+    transparent 12px, transparent 24px);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 36px 20px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: 2rem;
+}
+
+.hero p {
+  color: #E6E0D2;
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+  background-color: #fff;
+  border: 1px solid var(--border);
+  border-right: 5px solid var(--accent);
+  border-radius: 10px;
+}
+
+.notice-text {
+  flex: 1;
+}
+
+.notice-text strong {
+  display: block;
+}
+
+.notice-close {
+  width: 36px;
+  height: 36px;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--muted);
+  background-color: transparent;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.notice-close:hover {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+#no-notices {
+  display: none;
+  color: var(--muted);
+}
+
+.next-appointment {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.next-info {
+  flex: 1;
+  min-width: 180px;
+}
+
+.next-info p,
+.next-info h3 {
+  margin-bottom: 2px;
+}
+
+.countdown {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.quick-link {
+  display: block;
+  padding: 20px;
+  background-color: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.quick-link:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.quick-link strong {
+  display: block;
+  color: var(--primary);
+  font-size: 1.1rem;
+}
+
+.steps-list {
+  padding-right: 22px;
+  margin: 0;
+}
+
+.steps-list li {
+  margin-bottom: 6px;
+}
+
+/* --- הצוות והשירותים --- */
+.barber-card {
+  text-align: center;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* התיאור תופס את המקום הפנוי, כך שהכפתורים ורשימות השעות מיושרים באותו גובה בכל הכרטיסים */
+.barber-about {
+  flex-grow: 1;
+}
+
+.barber-card .avatar {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hours-list {
+  display: none;
+  margin-top: 14px;
+  text-align: right;
+  background-color: var(--bg);
+  border-radius: 10px;
+  padding: 8px 16px;
+}
+
+.hours-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* כל שורה: שם היום בימין, השעות בשמאל */
+.hours-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px 8px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background-color: var(--primary);
+  color: #fff;
+}
+
+tr:hover td {
+  background-color: #FAF8F3;
+}
+
+/* --- הזמנת תור --- */
+.progress-wrap {
+  margin-bottom: 16px;
+}
+
+.progress {
+  height: 8px;
+  background-color: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 25%;
+  background-color: var(--accent);
+  transition: width 0.4s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.step {
+  animation: fadeIn 0.35s;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.slot {
+  min-height: 48px;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: #fff;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.slot:hover {
+  border-color: var(--accent);
+}
+
+.slot.selected {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.summary-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.summary-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background-color: var(--success);
+  color: #fff;
+  font-size: 2rem;
+}
+
+.result-card {
+  text-align: center;
+}
+
+.result-card .summary-list {
+  text-align: right;
+}
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* --- התורים שלי --- */
+.appointment-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  background-color: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.appointment-main h3,
+.appointment-main p {
+  margin-bottom: 2px;
+}
+
+.appointment-side {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fee {
+  color: var(--error);
+  font-weight: 500;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 24px 0;
+}
+
+#after-login {
+  display: none;
+  text-align: center;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.after-login-link {
+  margin-top: 16px;
+}
+
+.section-gap {
+  margin-top: 28px;
+}
+
+#slots-title {
+  display: none;
+}
+
+/* ================= כותרת תחתונה ================= */
+.site-footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 24px var(--spacing);
+}
+
+.gender-field {
+  border: none;
+  padding: 0;
+  margin-left: 0;
+  margin-right: 0;
+  min-width: 0;
+}
+
+.gender-options {
+  display: flex;
+  gap: 28px;
+}
+
+.gender-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.login-required {
+  display: none;
+  text-align: center;
+}
+
+.footer-link {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ================= 7. מסכים רחבים (Mobile First: min-width) ================= */
+@media (min-width: 768px) {
+  body {
+    padding-bottom: 0;
+  }
+
+  h1 { font-size: 2.2rem; }
+
+  /* במחשב: התפריט בצד ימין והלוגו בצד שמאל */
+  .header-inner {
+    flex-direction: row-reverse;
+  }
+
+  /* במחשב: הניווט עובר לכותרת העליונה */
+  .main-nav {
+    position: static;
+    background-color: transparent;
+    border-top: none;
+    gap: 6px;
+  }
+
+  .main-nav a {
+    flex: none;
+    padding: 8px 16px;
+    font-size: 1rem;
+    color: #E6E0D2;
+    border-top: none;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+  }
+
+  .main-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .main-nav a.active {
+    background-color: var(--accent);
+    color: var(--text);
+  }
+
+  .hero {
+    padding: 56px 20px;
+  }
+
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .filters {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .slots {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .card {
+    padding: 28px;
+  }
+
+  .appointment-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .appointment-side {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .result-actions {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .narrow {
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* מכבדים משתמשים שביקשו פחות אנימציות */
+@media (prefers-reduced-motion: reduce) {
+  .step {
+    animation: none;
+  }
+}
+
+
+/* ================= עמוד הפרופיל ================= */
+.profile-card {
+  text-align: center;
+}
+
+.profile-card .avatar {
+  margin: 0 auto 12px;
+}
+
+.profile-card .summary-list {
+  text-align: right;
+}
+
+/* ================= מסך ההתחברות: לוגו ממורכז, בלי תפריט ================= */
+.header-inner.header-center {
+  justify-content: center;
+}
+
+/* מסך ההתחברות: הכותרת והטקסט שמתחתיה ממורכזים, כמו הלוגו שמעליהם */
+.auth-page > h1,
+.auth-page > .muted {
+  text-align: center;
+}

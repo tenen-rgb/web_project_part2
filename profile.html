@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRIM Barbershop – פרופיל</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="common.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="profile.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo"><strong>TRIM</strong><span>BARBERSHOP</span></a>
+      <nav class="main-nav">
+        <a href="index.html">בית</a>
+        <a href="barbers.html">הצוות</a>
+        <a href="booking.html">קביעת תור</a>
+        <a href="appointments.html">התורים שלי</a>
+        <a href="profile.html" class="active">פרופיל</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="narrow">
+    <h1>הפרופיל שלי</h1>
+
+    <!-- פרטי המשתמש המחובר: התוכן נכתב ב-JavaScript (profile.js) -->
+    <section class="card profile-card">
+      <div id="profile-avatar"></div>
+      <h2 id="profile-name"></h2>
+
+      <ul class="summary-list">
+        <li><span>דוא״ל</span><strong id="profile-email"></strong></li>
+        <li><span>טלפון</span><strong id="profile-phone"></strong></li>
+        <li><span>תורים עתידיים</span><strong id="profile-upcoming"></strong></li>
+      </ul>
+
+      <!-- מוצג רק אם יש חוב על ביטולים מאוחרים -->
+      <div id="profile-fees" class="message"></div>
+
+      <div class="actions">
+        <a href="appointments.html" class="btn btn-outline">התורים שלי</a>
+        <button type="button" class="btn btn-danger" id="logout-btn">התנתקות</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 TRIM Barbershop · פרויקט לימודי – בניית מערכות מבוססות WEB</p>
+  </footer>
+
+</body>
+</html>

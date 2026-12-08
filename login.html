@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRIM Barbershop – התחברות והרשמה</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="common.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="login.js" defer></script>
+</head>
+<body>
+
+  <!-- המסך הראשון של האפליקציה. אין כאן תפריט ניווט, כי שאר העמודים זמינים רק אחרי התחברות -->
+  <header class="site-header">
+    <div class="header-inner header-center">
+      <span class="logo"><strong>TRIM</strong><span>BARBERSHOP</span></span>
+    </div>
+  </header>
+
+  <main class="narrow auth-page">
+    <h1>ברוכים הבאים ל-TRIM</h1>
+    <p class="muted">כדי לקבוע תור יש להתחבר, או להירשם אם זו הפעם הראשונה שלך.</p>
+
+    <!-- לשוניות: כל לחיצה מציגה אחד משני הטפסים ומסתירה את השני (login.js) -->
+    <div class="tabs">
+      <button type="button" class="tab active" id="tab-login">התחברות</button>
+      <button type="button" class="tab" id="tab-register">הרשמה</button>
+    </div>
+
+    <!-- התחברות. novalidate: את הבדיקות והודעות השגיאה מבצע JavaScript -->
+    <section class="card" id="login-section">
+      <h2>התחברות</h2>
+      <p class="muted">לבדיקה: david@example.com / Trim1234</p>
+      <div id="login-message" class="message"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-field">
+          <label class="field-label" for="login-email">דוא״ל</label>
+          <input type="email" id="login-email" name="email" required>
+          <p class="field-error" id="login-email-error"></p>
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="login-password">סיסמה</label>
+          <input type="password" id="login-password" name="password" required>
+          <p class="field-error" id="login-password-error"></p>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">התחברות</button>
+      </form>
+    </section>
+
+    <!-- הרשמה. אחרי הרשמה מוצלחת המשתמש מחובר אוטומטית ועובר למסך הבית -->
+    <section class="card" id="register-section">
+      <h2>הרשמה ללקוחות חדשים</h2>
+      <div id="register-message" class="message"></div>
+
+      <form id="register-form" novalidate>
+        <div class="form-field">
+          <label class="field-label" for="reg-name">שם מלא</label>
+          <input type="text" id="reg-name" name="fullName" required>
+          <p class="field-error" id="reg-name-error"></p>
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="reg-email">דוא״ל</label>
+          <input type="email" id="reg-email" name="email" required>
+          <p class="field-error" id="reg-email-error"></p>
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="reg-phone">טלפון נייד</label>
+          <input type="tel" id="reg-phone" name="phone" placeholder="0501234567" required>
+          <p class="field-error" id="reg-phone-error"></p>
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="reg-password">סיסמה</label>
+          <input type="password" id="reg-password" name="password" required>
+          <p class="field-error" id="reg-password-error"></p>
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="reg-confirm">אימות סיסמה</label>
+          <input type="password" id="reg-confirm" name="confirm" required>
+          <p class="field-error" id="reg-confirm-error"></p>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">הרשמה</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 TRIM Barbershop · פרויקט לימודי – בניית מערכות מבוססות WEB</p>
+  </footer>
+
+</body>
+</html>

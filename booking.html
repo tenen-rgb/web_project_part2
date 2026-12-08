@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRIM Barbershop – קביעת תור</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="common.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="booking.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo"><strong>TRIM</strong><span>BARBERSHOP</span></a>
+      <nav class="main-nav">
+        <a href="index.html">בית</a>
+        <a href="barbers.html">הצוות</a>
+        <a href="booking.html" class="active">קביעת תור</a>
+        <a href="appointments.html">התורים שלי</a>
+        <a href="profile.html">פרופיל</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="narrow">
+    <h1>קביעת תור</h1>
+
+    <div class="progress-wrap">
+      <p id="progress-text"></p>
+      <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
+    </div>
+
+    <!-- novalidate: את הבדיקות והודעות השגיאה מבצע JavaScript (booking.js) -->
+    <form id="booking-form" novalidate>
+
+      <!-- שלב 1: בחירת ספר -->
+      <section class="card step" id="step-1">
+        <h2>בחר ספר</h2>
+        <div id="barber-list"></div>
+        <p class="field-error" id="barber-error"></p>
+        <div class="actions">
+          <a href="index.html" class="btn btn-outline">חזרה למסך הבית</a>
+          <button type="button" class="btn btn-primary" id="step1-next">המשך</button>
+        </div>
+      </section>
+
+      <!-- שלב 2: בחירת סוג טיפול -->
+      <section class="card step" id="step-2">
+        <h2>בחר סוג טיפול</h2>
+        <p class="muted" id="service-subtitle"></p>
+        <div id="service-list"></div>
+        <p class="field-error" id="service-error"></p>
+        <div class="actions">
+          <button type="button" class="btn btn-outline" id="step2-back">חזרה</button>
+          <button type="button" class="btn btn-primary" id="step2-next">המשך</button>
+        </div>
+      </section>
+
+      <!-- שלב 3: תאריך ושעה -->
+      <section class="card step" id="step-3">
+        <h2>בחר תאריך ושעה</h2>
+        <p class="muted" id="step3-subtitle"></p>
+
+        <div class="form-field">
+          <label class="field-label" for="date">תאריך</label>
+          <input type="date" id="date" name="date" required>
+          <p class="field-error" id="date-error"></p>
+        </div>
+
+        <div id="slots-message" class="message"></div>
+        <h3 id="slots-title">שעות פנויות</h3>
+        <div class="slots" id="slots"></div>
+        <p class="field-error" id="time-error"></p>
+
+        <div class="actions">
+          <button type="button" class="btn btn-outline" id="step3-back">חזרה</button>
+          <button type="button" class="btn btn-primary" id="step3-next">המשך</button>
+        </div>
+      </section>
+
+      <!-- שלב 4: סיכום ואישור -->
+      <section class="card step" id="step-4">
+        <h2>סיכום הזמנה</h2>
+        <ul class="summary-list">
+          <li><span>ספר</span><strong id="sum-barber"></strong></li>
+          <li><span>טיפול</span><strong id="sum-service"></strong></li>
+          <li><span>תאריך</span><strong id="sum-date"></strong></li>
+          <li><span>שעה</span><strong id="sum-time"></strong></li>
+          <li><span>מחיר</span><strong id="sum-price"></strong></li>
+        </ul>
+
+        <div class="form-field">
+          <label class="field-label" for="notes">הערות לספר (לא חובה)</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="לדוגמה: אשמח לקצר בצדדים בלבד"></textarea>
+          <p class="counter" id="notes-counter">נותרו 150 תווים</p>
+          <p class="field-error" id="notes-error"></p>
+        </div>
+
+        <div class="form-field">
+          <div class="checkbox-row">
+            <input type="checkbox" id="terms" name="terms" required>
+            <label for="terms">קראתי ואני מאשר/ת את מדיניות הביטול: ביטול ללא עלות עד 6 שעות לפני התור, ביטול מאוחר יותר – קנס של ₪50.</label>
+          </div>
+          <p class="field-error" id="terms-error"></p>
+        </div>
+
+        <div id="submit-message" class="message"></div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-outline" id="step4-back">חזרה</button>
+          <button type="submit" class="btn btn-accent" id="submit-booking">אישור הזמנה</button>
+        </div>
+      </section>
+    </form>
+
+    <!-- שלב 5: תוצאה (מוצג אחרי שליחה מוצלחת) -->
+    <section class="card step result-card" id="step-5">
+      <div class="success-icon">✓</div>
+      <h2>התור נקבע בהצלחה!</h2>
+      <p>מחכים לך. אישור ההזמנה:</p>
+      <ul class="summary-list">
+        <li><span>ספר</span><strong id="res-barber"></strong></li>
+        <li><span>טיפול</span><strong id="res-service"></strong></li>
+        <li><span>תאריך</span><strong id="res-date"></strong></li>
+        <li><span>שעה</span><strong id="res-time"></strong></li>
+        <li><span>מחיר</span><strong id="res-price"></strong></li>
+      </ul>
+      <div class="result-actions">
+        <!-- הכתובת של הקישור (קובץ ICS) נקבעת ב-JavaScript אחרי שמירת התור -->
+        <a href="#" class="btn btn-primary" id="calendar-link">הוספה ליומן</a>
+        <button type="button" class="btn btn-outline" id="new-booking">קביעת תור נוסף</button>
+        <a href="appointments.html" class="btn btn-outline">התורים שלי</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 TRIM Barbershop · פרויקט לימודי – בניית מערכות מבוססות WEB</p>
+  </footer>
+
+</body>
+</html>

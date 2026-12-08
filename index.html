@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRIM Barbershop – מסך הבית</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="common.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="home.js" defer></script>
+</head>
+<body>
+
+  <!-- כותרת עליונה וניווט: משותפים לכל עמודי האתר (חוץ ממסך ההתחברות) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo"><strong>TRIM</strong><span>BARBERSHOP</span></a>
+      <nav class="main-nav">
+        <a href="index.html" class="active">בית</a>
+        <a href="barbers.html">הצוות</a>
+        <a href="booking.html">קביעת תור</a>
+        <a href="appointments.html">התורים שלי</a>
+        <a href="profile.html">פרופיל</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <!-- השם הפרטי של המשתמש המחובר נכתב כאן ב-JavaScript (home.js) -->
+      <h1 id="greeting">ברוכים הבאים</h1>
+      <p>קביעת תור לספר בפחות מדקה, בלי לחכות על הקו.</p>
+      <a href="booking.html" class="btn btn-accent">קביעת תור חדש</a>
+    </section>
+
+    <!-- התור הקרוב: התוכן נבנה ב-JavaScript מתוך נתוני הדמה -->
+    <section class="card">
+      <h2>התור הקרוב שלך</h2>
+      <div class="next-appointment" id="next-appointment"></div>
+    </section>
+
+    <!-- הודעות המספרה: אפשר לסגור כל הודעה בלחיצה על X -->
+    <section class="card" id="notice-area">
+      <h2>הודעות המספרה</h2>
+      <article class="notice" id="notice-1">
+        <div class="notice-text">
+          <strong>חדש!</strong>
+          <p>עכשיו אפשר להזמין תורים עד 30 ימים קדימה.</p>
+        </div>
+        <button type="button" class="notice-close" value="notice-1">×</button>
+      </article>
+      <article class="notice" id="notice-2">
+        <div class="notice-text">
+          <strong>תזכורת</strong>
+          <p>אפשר לבטל תור ללא עלות עד 6 שעות לפני המועד.</p>
+        </div>
+        <button type="button" class="notice-close" value="notice-2">×</button>
+      </article>
+      <p id="no-notices">אין הודעות חדשות.</p>
+    </section>
+
+    <section class="card">
+      <h2>איך זה עובד?</h2>
+      <ol class="steps-list">
+        <li>בוחרים ספר.</li>
+        <li>בוחרים סוג טיפול.</li>
+        <li>בוחרים תאריך ושעה פנויים.</li>
+        <li>מאשרים, והתור שלכם שמור.</li>
+      </ol>
+    </section>
+
+    <!--
+      איך מגיעים: קישור שפותח את Waze עם ניווט למספרה.
+      ll = קו רוחב,קו אורך של היעד (אוניברסיטת בן-גוריון, באר שבע); navigate=yes = להתחיל ניווט מיד.
+      target="_blank" פותח בלשונית חדשה; בטלפון שבו מותקנת Waze הקישור נפתח ישר באפליקציה.
+    -->
+    <section class="card location-card">
+      <h2>איך מגיעים?</h2>
+      <p>אוניברסיטת בן-גוריון בנגב, שדרות בן-גוריון 1, באר שבע</p>
+      <a href="https://waze.com/ul?ll=31.2622,34.8013&amp;navigate=yes" target="_blank" class="btn btn-primary btn-full">ניווט למספרה ב-Waze</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 TRIM Barbershop · פרויקט לימודי – בניית מערכות מבוססות WEB</p>
+  </footer>
+
+</body>
+</html>
